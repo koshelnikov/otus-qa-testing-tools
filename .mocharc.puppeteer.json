@@ -1,0 +1,6 @@
+{
+  "spec": ["tests/puppeteer/**/*.spec.ts"],
+  "timeout": 15000,
+  "retries": 0,
+  "reporter": "spec"
+}

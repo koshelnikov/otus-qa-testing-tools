@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Обзор инструментов UI-тестирования: TypeScript, одинаковые сценарии, точное сравнение и практические инструкции для QA.">
+  <title>Обзор инструментов UI-тестирования</title>
+  <style>
+    :root{--ink:#172b3a;--muted:#526773;--accent:#bc431d;--line:#cbd5da;--paper:#fbfcfa;--scale:1;color-scheme:light}
+    *{box-sizing:border-box}html{scroll-behavior:auto}body{margin:0;background:#dfe5e7;color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:25px;line-height:1.38}a{color:inherit;text-underline-offset:4px}a:hover{color:var(--accent)}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #e98e2e;outline-offset:4px}
+    .slide{position:relative;width:1280px;min-height:720px;margin:24px auto;padding:44px 62px 78px;background:var(--paper);overflow:hidden;counter-increment:slide;box-shadow:0 12px 35px #172b3a18}.deck{counter-reset:slide}.eyebrow{margin:0 0 15px;color:var(--accent);font-size:16px;line-height:1.3;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}h1,h2,h3,p{margin:0}h1{font-size:78px;line-height:1.06;letter-spacing:-2.5px;max-width:1000px}h2{font-size:43px;line-height:1.12;letter-spacing:-1px;margin-bottom:27px;max-width:1100px}h3{font-size:27px;line-height:1.2;margin-bottom:15px}p+p{margin-top:17px}.lead{font-size:29px;line-height:1.35;max-width:1050px;margin-bottom:25px}.muted{color:var(--muted)}.small{font-size:20px;line-height:1.4}.columns{display:grid;grid-template-columns:1fr 1fr;gap:40px}.code-layout{display:grid;grid-template-columns:1.22fr 1fr;gap:36px}.columns>*,.code-layout>*{min-width:0}ul,ol{margin:10px 0 0;padding-left:28px}li{margin:0 0 15px}li:last-child{margin-bottom:0}strong{font-weight:700}em{font-style:normal;color:var(--accent)}.note{border-left:4px solid var(--accent);padding-left:19px;margin-top:24px;font-size:23px;line-height:1.35}.rule{margin:27px 0;border:0;border-top:1px solid var(--line)}.subtitle{font-size:28px;max-width:900px;margin-top:32px}.cover{background:var(--ink);color:#fff}.cover .eyebrow,.cover em{color:#ffb48c}.cover .muted{color:#c0d0d6}.cover h1{margin-top:55px}.cover .footer{border-color:#ffffff30;color:#c0d0d6}.cover .cover-bottom{position:absolute;bottom:115px;left:62px;right:62px;display:flex;justify-content:space-between;font-size:22px;border-top:1px solid #ffffff30;padding-top:22px}
+    .footer{position:absolute;bottom:22px;left:62px;right:62px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-top:1px solid var(--line);padding-top:10px;color:var(--muted);font-size:14px;line-height:1.3}.footer::after{content:attr(data-page);font-weight:700;font-size:18px;flex-shrink:0}.sources{max-width:1040px}.sources a{white-space:nowrap;margin-right:14px}.footer .sources a{display:inline-block}table{width:100%;border-collapse:collapse;font-size:22px;line-height:1.3;text-align:left}th{font-size:17px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;padding:0 14px 12px 0;border-bottom:2px solid var(--ink)}td{padding:13px 15px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}th:first-child,td:first-child{width:23%}tr:last-child td{border-bottom:0}.compact{font-size:20px}.compact td{padding-top:11px;padding-bottom:11px}.compact th:first-child,.compact td:first-child{width:21%}.agenda{display:grid;grid-template-columns:1fr 1fr;gap:0 50px;list-style:none;padding:0}.agenda li{border-top:1px solid var(--line);padding:22px 0;margin:0;font-size:27px}.agenda b{color:var(--accent);font-size:18px;display:block;margin-bottom:8px}.agenda a{text-decoration:none}.agenda span{display:block;color:var(--muted);font-size:21px;margin-top:8px}pre{margin:0;padding:24px;background:#eaf0f2;border-top:3px solid #92a8b2;color:#132c3b;font:20px/1.5 Consolas,'Courier New',monospace;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}code{font-family:Consolas,'Courier New',monospace;font-size:.88em}pre code{font-size:inherit}.code-label{font-size:15px;color:var(--muted);margin:10px 0 0}.steps{counter-reset:step;list-style:none;padding:0}.steps li{counter-increment:step;position:relative;padding-left:46px}.steps li::before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:3px;color:var(--accent);font-size:18px;font-weight:bold}.stack{display:grid;grid-template-columns:190px 1fr;gap:0;font-size:23px}.stack>div{padding:13px 0;border-bottom:1px solid var(--line)}.stack .label{font-size:18px;font-weight:bold;color:var(--accent);text-transform:uppercase;padding-right:24px}.wide-source-list{columns:2;column-gap:65px;font-size:22px;padding-left:25px}.wide-source-list li{break-inside:avoid;margin-bottom:19px}.big{font-size:32px;line-height:1.3}.path{font-size:19px;color:var(--muted);display:block;margin-top:5px}.toolbar{display:none}.enhanced:not(.reading){overflow:hidden}.enhanced:not(.reading) .deck{height:calc(100vh - 68px);display:flex;align-items:center;justify-content:center}.enhanced:not(.reading) .slide{position:absolute;width:1280px;height:720px;min-height:720px;margin:0;transform:scale(var(--scale));display:none}.enhanced:not(.reading) .slide.active{display:block}.enhanced .toolbar{display:flex;position:fixed;bottom:0;left:0;right:0;height:64px;align-items:center;justify-content:center;gap:10px;padding:10px 18px;background:#172b3a;color:white;z-index:10;font-size:15px;box-shadow:0 -1px 0 #ffffff20}.toolbar button,.toolbar select{font:inherit;color:inherit;background:#263f4e;border:1px solid #718590;border-radius:4px;min-height:36px;padding:6px 12px}.toolbar button{cursor:pointer}.toolbar button:disabled{opacity:.35;cursor:default}.toolbar select{max-width:360px}.toolbar output{min-width:60px;text-align:center}.progress{position:fixed;left:0;bottom:64px;height:3px;background:#df7048;z-index:11;width:0}.reading{padding-bottom:90px}.reading .slide{height:720px}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    @media screen and (max-width:1310px){body:not(.enhanced) .slide,.reading .slide{width:calc(100% - 32px);height:auto;min-height:640px;margin:16px;padding:36px 40px 88px}.reading h1{font-size:64px}.reading .footer{left:40px;right:40px}.reading .cover-bottom{position:static;margin-top:40px;gap:20px}.reading .cover h1{margin-top:28px}}
+    @media screen and (max-width:700px){body{font-size:20px}.reading .slide,body:not(.enhanced) .slide{min-height:0;padding:28px 24px 32px;overflow:visible}.reading .columns,.reading .code-layout,.reading .agenda,body:not(.enhanced) .columns,body:not(.enhanced) .code-layout{display:block}.reading .columns>*+*,.reading .code-layout>*+*{margin-top:25px}.reading h1{font-size:44px;letter-spacing:-1px}.reading h2{font-size:32px}.reading h3{font-size:24px}.reading .lead,.reading .subtitle,.reading .big{font-size:23px}.reading .note{font-size:20px}.reading .footer{position:static;margin-top:30px;font-size:13px}.reading .cover-bottom{display:block;font-size:19px}.reading .cover-bottom span{display:block;margin-top:10px}.reading table{font-size:15px;overflow-wrap:anywhere}.reading th{font-size:12px}.reading th,.reading td{padding:9px 5px 9px 0}.reading pre{font-size:15px;padding:15px}.reading .stack{grid-template-columns:100px 1fr;font-size:18px}.reading .stack .label{font-size:13px}.reading .wide-source-list{columns:1;font-size:20px}.toolbar{gap:7px!important;padding:8px!important}.toolbar select{width:145px;font-size:13px}.toolbar button{padding:5px 9px}.toolbar #fullscreen,.toolbar #print,.toolbar #status{display:none}.toolbar #overview{font-size:13px}.sources a{white-space:normal}.reading .path{font-size:16px}}
+    @page{size:1280px 720px;margin:0}
+    @media print{html,body{margin:0!important;padding:0!important;background:white!important;overflow:visible!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.deck{display:block!important;height:auto!important}.slide,.enhanced:not(.reading) .slide,.reading .slide{display:block!important;position:relative!important;transform:none!important;width:1280px!important;height:720px!important;min-height:720px!important;margin:0!important;padding:44px 62px 78px!important;box-shadow:none!important;break-after:page;overflow:hidden!important}.slide:last-child{break-after:auto}.toolbar,.progress{display:none!important}.footer{position:absolute!important;left:62px!important;right:62px!important;bottom:22px!important}.cover .cover-bottom{position:absolute!important;bottom:115px!important;left:62px!important;right:62px!important;display:flex!important}.cover h1{margin-top:55px!important;font-size:78px!important}.columns,.code-layout{display:grid!important}a{text-decoration:none}}
+  </style>
+</head>
+<body>
+<main class="deck" aria-label="Презентация: инструменты UI-тестирования">
+
+<section class="slide cover" id="slide-01" data-title="Обзор инструментов UI-тестирования">
+  <p class="eyebrow">QA JavaScript · TypeScript</p>
+  <h1>Обзор инструментов<br>для тестирования UI</h1>
+  <p class="subtitle">Как устроены тесты, чем отличаются инструменты<br>и почему в курсе выбран <em>Playwright Test</em>.</p>
+  <div class="cover-bottom"><span>8 реализаций одной формы входа</span><span>WebdriverIO · Cypress · Playwright<br>Puppeteer · TestCafe · CodeceptJS</span></div>
+  <footer class="footer"><span>На основе учебного PDF «4.1 Обзор инструментов для тестирования UI» · Актуализация: 10.12.2026</span></footer>
+</section>
+
+<section class="slide" id="slide-02" data-title="Содержание">
+  <p class="eyebrow">Маршрут занятия</p><h2>От устройства теста к выбору инструмента</h2>
+  <ol class="agenda">
+    <li><a href="#slide-03"><b>01 / ОСНОВЫ</b>Что проверяет UI-тест<span>Сценарий, runner, браузер и протокол</span></a></li>
+    <li><a href="#slide-07"><b>02 / ИНСТРУМЕНТЫ</b>Пять инструментов + CodeceptJS<span>Три связки и обзор Selenium</span></a></li>
+    <li><a href="#slide-14"><b>03 / СРАВНЕНИЕ</b>Одинаковые критерии<span>Ожидания, изоляция, браузеры, диагностика</span></a></li>
+    <li><a href="#slide-21"><b>04 / ПРАКТИКА</b>Выбор и запуск тестов<span>Вывод о Playwright Test и инструкции QA</span></a></li>
+  </ol>
+  <p class="note">Цель: объяснить выбор конкретным требованием проекта, а не рейтингом «лучше / хуже».</p>
+  <footer class="footer"><span>Нажмите на раздел · Навигация: ← → · F — полный экран · O — все слайды</span></footer>
+</section>
+
+<section class="slide" id="slide-03" data-title="Что проверяет UI-тест">
+  <p class="eyebrow">Основы / 1</p><h2>Проверяется наблюдаемое поведение интерфейса</h2>
+  <div class="columns"><div><h3>В сценарии формы</h3><ul><li>Поля принимают ввод.</li><li>Кнопка запускает действие.</li><li>Во время обработки виден статус.</li><li>Результат и ошибка отображаются корректно.</li></ul></div><div><h3>Отдельные проверки</h3><ul><li>Внешний вид: сравнение снимков.</li><li>Доступность: клавиатура, фокус, семантика.</li><li>Адаптивность: размеры окна.</li><li>Производительность: отдельные метрики и условия измерения.</li></ul></div></div>
+  <p class="note">Успешный функциональный тест не доказывает удобство, доступность или скорость всей системы.</p>
+  <footer class="footer"><span>В проекте автоматизированы три функциональных сценария формы входа.</span></footer>
+</section>
+
+<section class="slide" id="slide-04" data-title="Из чего состоит тестовый стек">
+  <p class="eyebrow">Основы / 2</p><h2>Runner и библиотека браузера решают разные задачи</h2>
+  <div class="stack"><div class="label">Сценарий</div><div>Действия пользователя и ожидаемый результат.</div><div class="label">Test runner</div><div>Поиск и запуск тестов, hooks, параллельность, отчёт.</div><div class="label">API автоматизации</div><div>Найти элемент, нажать, прочитать DOM, управлять страницей.</div><div class="label">Протокол</div><div>Передать команду браузеру и получить ответ или событие.</div><div class="label">Браузер</div><div>Выполнить приложение, обновить DOM, отправить запрос.</div></div>
+  <p class="note">Puppeteer — библиотека автоматизации. Playwright Test — тестовый фреймворк поверх Playwright. CodeceptJS делегирует действия выбранному helper.</p>
+  <footer class="footer"><span class="sources"><a href="https://pptr.dev/" target="_blank" rel="noopener noreferrer">Puppeteer</a><a href="https://playwright.dev/docs/intro" target="_blank" rel="noopener noreferrer">Playwright Test</a><a href="https://codecept.io/basics/" target="_blank" rel="noopener noreferrer">CodeceptJS</a></span></footer>
+</section>
+
+<section class="slide" id="slide-05" data-title="CDP, WebDriver Classic и BiDi">
+  <p class="eyebrow">Основы / 3</p><h2>Сравниваем протоколы на одном уровне</h2>
+  <table><thead><tr><th>Протокол</th><th>Обмен</th><th>Практическое значение</th></tr></thead><tbody><tr><td><strong>CDP</strong></td><td>Команды и события;<br>обычно WebSocket</td><td>Интерфейс отладки и управления Chromium.</td></tr><tr><td><strong>WebDriver Classic</strong></td><td>HTTP: запрос → ответ</td><td>Стандартные команды управления браузером через WebDriver endpoint.</td></tr><tr><td><strong>WebDriver BiDi</strong></td><td>Двунаправленный WebSocket</td><td>Команды и события, в том числе сетевые; доступность зависит от реализации браузера.</td></tr></tbody></table>
+  <p class="note"><strong>Playwright — API автоматизации, не третий протокол в этой таблице.</strong> Протокол сам по себе не задаёт скорость тестового набора.</p>
+  <footer class="footer"><span class="sources"><a href="https://chromedevtools.github.io/devtools-protocol/" target="_blank" rel="noopener noreferrer">CDP</a><a href="https://www.w3.org/TR/webdriver/" target="_blank" rel="noopener noreferrer">W3C WebDriver</a><a href="https://www.w3.org/TR/webdriver-bidi/" target="_blank" rel="noopener noreferrer">W3C BiDi</a></span></footer>
+</section>
+
+<section class="slide" id="slide-06" data-title="Общая демостраница">
+  <p class="eyebrow">Практический пример</p><h2>Одна форма, три сценария, восемь наборов</h2>
+  <table><thead><tr><th>Сценарий</th><th>Входные данные</th><th>Ожидаемое поведение</th></tr></thead><tbody><tr><td><strong>T01 / Успех</strong></td><td><code>qa@example.test</code><br><code>Demo123!</code></td><td>«Добро пожаловать, QA!»<br>Ошибки нет.</td></tr><tr><td><strong>T02 / Ошибка</strong></td><td>Тот же email<br><code>wrong-password</code></td><td>«Неверный email или пароль.»<br>Успех не отображается.</td></tr><tr><td><strong>T03 / Ожидание</strong></td><td>Верные данные<br><code>/?delay=1500</code></td><td>Кнопка недоступна → обработка → успех → кнопка доступна.</td></tr></tbody></table>
+  <p class="note">Вход имитируется в браузере. Тесты не проверяют серверную авторизацию. Перезагрузка сбрасывает состояние.</p>
+  <footer class="footer"><span>24 теста в tests/ · Selenium представлен только в обзоре · <a href="http://127.0.0.1:4173/" target="_blank" rel="noopener noreferrer">Открыть демостраницу</a></span></footer>
+</section>
+
+<section class="slide" id="slide-07" data-title="WebdriverIO + Mocha">
+  <p class="eyebrow">Инструменты / WebdriverIO</p><h2>Гибкий тестовый стек с WebDriver</h2>
+  <div class="code-layout"><div><pre><code>await browser.url('/');
+await $('[data-testid="email"]')
+  .setValue('qa@example.test');
+await $('[data-testid="password"]')
+  .setValue('Demo123!');
+await $('[data-testid="submit"]').click();
+
+await expect(
+  $('[data-testid="status"]')
+).toHaveText('Добро пожаловать, QA!');</code></pre><p class="code-label">Фрагмент tests/wdio/login.spec.ts</p></div><div><h3>Что получает QA</h3><ul><li>Обычный <code>async/await</code>, ожидания действий и UI-assertions.</li><li>Выбор runner framework, reporters и services.</li><li>Интеграцию с Grid и Appium.</li></ul><p class="note">Настройка гибкая. Для trace подключаются дополнительные средства. В актуальном WDIO по умолчанию предпринимается попытка использовать BiDi.</p></div></div>
+  <footer class="footer"><span class="sources"><a href="https://webdriver.io/docs/automationProtocols" target="_blank" rel="noopener noreferrer">Протоколы</a><a href="https://webdriver.io/docs/autowait/" target="_blank" rel="noopener noreferrer">Ожидания</a><a href="https://webdriver.io/docs/platforms/mobile" target="_blank" rel="noopener noreferrer">Appium</a></span></footer>
+</section>
+
+<section class="slide" id="slide-08" data-title="Puppeteer + Mocha">
+  <p class="eyebrow">Инструменты / Puppeteer</p><h2>Браузерный API; тестовый стек собирается отдельно</h2>
+  <div class="code-layout"><div><pre><code>await page.locator('[data-testid="submit"]')
+  .click();
+await page.waitForFunction(() =>
+  document.querySelector(
+    '[data-testid="status"]'
+  )?.getAttribute('data-state') === 'success');
+assert.equal(
+  await page.$eval('[data-testid="status"]',
+    el => el.textContent),
+  'Добро пожаловать, QA!'
+);</code></pre><p class="code-label">Фрагмент tests/puppeteer/login.spec.ts</p></div><div><ul><li>Управляет <strong>Chrome и Firefox</strong>.</li><li>Locators ожидают готовность к действию.</li><li>Mocha запускает тесты; <code>node:assert</code> проверяет результат.</li><li>Hooks создают context и сохраняют screenshot.</li></ul><p class="note">Обычный <code>assert.equal</code> не перечитывает DOM. Сначала нужно дождаться состояния приложения.</p></div></div>
+  <footer class="footer"><span class="sources"><a href="https://pptr.dev/" target="_blank" rel="noopener noreferrer">Браузеры и API</a><a href="https://pptr.dev/guides/page-interactions" target="_blank" rel="noopener noreferrer">Locators</a><a href="https://pptr.dev/api/puppeteer.browser.createbrowsercontext" target="_blank" rel="noopener noreferrer">Browser contexts</a></span></footer>
+</section>
+
+<section class="slide" id="slide-09" data-title="Playwright Test">
+  <p class="eyebrow">Инструменты / Playwright Test</p><h2>Runner, изоляция и диагностика в одном пакете</h2>
+  <div class="code-layout"><div><pre><code>import { test, expect }
+  from '@playwright/test';
+
+test('Успешный вход', async ({ page }) => {
+  await page.goto('/');
+  await page.getByTestId('email')
+    .fill('qa@example.test');
+  await page.getByTestId('password')
+    .fill('Demo123!');
+  await page.getByTestId('submit').click();
+  await expect(page.getByTestId('status'))
+    .toHaveText('Добро пожаловать, QA!');
+});</code></pre><p class="code-label">Самостоятельный пример для существующей конфигурации</p></div><div><ul><li>Fixture <code>page</code> создаёт страницу в новом context для теста.</li><li>Locator-assertions повторяют проверку до результата или timeout.</li><li>HTML-отчёт, screenshot и trace включаются настройками.</li></ul><p class="note">Поддерживаются Chromium, Firefox и WebKit. Сборка WebKit не равна установленному Safari.</p></div></div>
+  <footer class="footer"><span class="sources"><a href="https://playwright.dev/docs/test-fixtures" target="_blank" rel="noopener noreferrer">Fixtures</a><a href="https://playwright.dev/docs/test-assertions" target="_blank" rel="noopener noreferrer">Assertions</a><a href="https://playwright.dev/docs/browsers" target="_blank" rel="noopener noreferrer">Браузеры</a></span></footer>
+</section>
+
+<section class="slide" id="slide-10" data-title="TestCafe">
+  <p class="eyebrow">Инструменты / TestCafe</p><h2>Готовый фреймворк с async/await</h2>
+  <div class="code-layout"><div><pre><code>import { Selector } from 'testcafe';
+
+const status = Selector(
+  '[data-testid="status"]'
+);
+
+// Внутри test(..., async t => { ... })
+await t
+  .click('[data-testid="submit"]')
+  .expect(status.visible).ok()
+  .expect(status.innerText)
+  .eql('Добро пожаловать, QA!');</code></pre><p class="code-label">Фрагмент: поля заполнены ранее</p></div><div><ul><li>Собственные runner, assertions и hooks.</li><li>Smart Assertion повторно получает значение Selector.</li><li>В Chromium Native Automation работает через CDP; для других браузеров используется proxy-режим.</li></ul><p class="note">Передавайте <code>status.innerText</code> в assertion без предварительного <code>await</code>, чтобы проверка могла перечитывать текст.</p></div></div>
+  <footer class="footer"><span class="sources"><a href="https://testcafe.io/documentation/402833/guides/basic-guides/test-actions" target="_blank" rel="noopener noreferrer">Async actions</a><a href="https://testcafe.io/documentation/402827/guides/advanced-guides/built-in-wait-mechanisms" target="_blank" rel="noopener noreferrer">Ожидания</a><a href="https://testcafe.io/documentation/404237/guides/intermediate-guides/native-automation-mode" target="_blank" rel="noopener noreferrer">Native Automation</a></span></footer>
+</section>
+
+<section class="slide" id="slide-11" data-title="Cypress и очередь команд">
+  <p class="eyebrow">Инструменты / Cypress</p><h2>Очередь задаёт порядок действий и передачу результата</h2>
+  <div class="code-layout"><div><pre><code>cy.visit('/');
+cy.get('[data-testid="email"]')
+  .type('qa@example.test');
+cy.get('[data-testid="password"]')
+  .type('Demo123!');
+cy.get('[data-testid="submit"]').click();
+
+cy.get('[data-testid="status"]')
+  .should('have.text',
+    'Добро пожаловать, QA!');</code></pre><p class="code-label">Цепочки cy.* — не обычные Promise</p></div><div><h3>Плюс</h3><p>Линейный сценарий без <code>await</code>; Command Log помогает изучать шаги.</p><h3 style="margin-top:22px">Особенность</h3><p>Значения получают через <code>.then()</code> и aliases. Синхронный код может выполниться раньше команд очереди.</p><p class="note">Это другая модель исполнения, а не доказательство низкой скорости или надёжности.</p></div></div>
+  <footer class="footer"><span class="sources"><a href="https://docs.cypress.io/app/core-concepts/introduction-to-cypress" target="_blank" rel="noopener noreferrer">Очередь команд</a><a href="https://docs.cypress.io/app/core-concepts/variables-and-aliases" target="_blank" rel="noopener noreferrer">Данные и aliases</a><a href="https://docs.cypress.io/app/core-concepts/retry-ability" target="_blank" rel="noopener noreferrer">Retry-ability</a></span></footer>
+</section>
+
+<section class="slide" id="slide-12" data-title="CodeceptJS + Playwright helper">
+  <p class="eyebrow">Инструменты / CodeceptJS</p><h2>Сценарный слой поверх выбранного helper</h2>
+  <div class="code-layout"><div><pre><code>Scenario('Успешный вход', ({ I }) => {
+  I.amOnPage('/');
+  I.fillField('[data-testid="email"]',
+    'qa@example.test');
+  I.fillField('[data-testid="password"]',
+    'Demo123!');
+  I.click('[data-testid="submit"]');
+  I.waitForText('Добро пожаловать, QA!',
+    5, '[data-testid="status"]');
+});</code></pre><p class="code-label">Сокращённый T01. Полный тест:<br>tests/codecept-playwright/login.spec.ts</p></div><div><ul><li><code>I.*</code> передаёт действия helper: Playwright, WebDriver и другим.</li><li>Синтаксис выглядит синхронным; внутри работает цепочка Promise.</li><li>Для получаемых данных <code>grab*</code> используется <code>await</code>.</li><li>Playwright helper поддерживает trace.</li></ul></div></div>
+  <p class="note">Сравнивать корректно <strong>CodeceptJS + Playwright helper</strong> и <strong>Playwright Test</strong>: браузерный слой сходный, API сценариев и runner различаются.</p>
+  <footer class="footer"><span class="sources"><a href="https://codecept.io/basics/" target="_blank" rel="noopener noreferrer">Модель выполнения</a><a href="https://codecept.io/playwright" target="_blank" rel="noopener noreferrer">Playwright helper и trace</a></span></footer>
+</section>
+
+<section class="slide" id="slide-12a" data-title="CodeceptJS: совместимые решения">
+  <p class="eyebrow">CodeceptJS / Совместимость</p><h2>Один браузерный helper в каждом отдельном наборе</h2>
+  <table class="compact"><thead><tr><th>Решение</th><th>Связка</th><th>Что меняется</th></tr></thead><tbody><tr><td>Playwright Test</td><td>CodeceptJS + Playwright</td><td>Используется библиотека Playwright; runner и fixtures Playwright Test не подключаются.</td></tr><tr><td>Puppeteer + Mocha</td><td>CodeceptJS + Puppeteer</td><td>Жизненным циклом браузера управляет helper.</td></tr><tr><td>WebdriverIO + Mocha</td><td>CodeceptJS + WebDriver</td><td>Используется библиотека webdriverio; WDIO runner не подключается.</td></tr><tr><td>Cypress</td><td>Нет встроенного helper</td><td>Остаётся самостоятельным решением.</td></tr><tr><td>TestCafe</td><td>Helper удалён в CodeceptJS 4</td><td>Старые примеры CodeceptJS 3 относятся к другой версии.</td></tr></tbody></table>
+  <p class="note">В проекте три CodeceptJS-набора с одинаковыми сценариями T01–T03. Их общий запуск: <code>npm.cmd run test:codecept</code>.</p>
+  <footer class="footer"><span class="sources"><a href="https://codecept.io/installation" target="_blank" rel="noopener noreferrer">Поддерживаемые helpers</a><a href="https://codecept.io/blog/codeceptjs-4" target="_blank" rel="noopener noreferrer">Изменения CodeceptJS 4</a><span>Версия проекта: 4.2.10</span></span></footer>
+</section>
+
+<section class="slide" id="slide-12b" data-title="Код рядом: Playwright и CodeceptJS">
+  <p class="eyebrow">Код рядом / Playwright</p><h2>Прямой API Playwright и сценарные шаги CodeceptJS</h2>
+  <p class="small muted" style="margin-bottom:20px">Фрагменты после заполнения полей. submit и status — селекторы элементов.</p>
+  <div class="columns"><div><h3>Playwright Test</h3><pre><code>await page.locator(submit).click();
+await expect(page.locator(status))
+  .toBeVisible();
+await expect(page.locator(status))
+  .toHaveText('Добро пожаловать, QA!');</code></pre><p class="small" style="margin-top:20px">Fixture <code>page</code>, UI-assertions, HTML-отчёт, trace.</p></div><div><h3>CodeceptJS + Playwright</h3><pre><code>I.click(submit);
+I.waitForVisible(status, 5);
+I.waitForText('Добро пожаловать, QA!',
+  5, status);
+I.seeTextEquals(
+  'Добро пожаловать, QA!', status);</code></pre><p class="small" style="margin-top:20px">Очередь <code>I.*</code>. Helper создаёт context на тест и сохраняет trace при падении.</p></div></div>
+  <p class="note">В обоих наборах есть изоляция и trace. Различаются runner, API сценария и способ проверки результата.</p>
+  <footer class="footer"><span>Инструкция: docs/codecept-playwright.md · Запуск: npm.cmd run test:codecept:playwright</span></footer>
+</section>
+
+<section class="slide" id="slide-12c" data-title="Код рядом: Puppeteer и CodeceptJS">
+  <p class="eyebrow">Код рядом / Puppeteer</p><h2>Готовый helper заменяет собственные hooks</h2>
+  <p class="small muted" style="margin-bottom:20px">Ожидание результата после клика. status — селектор сообщения.</p>
+  <div class="columns"><div><h3>Puppeteer + Mocha</h3><pre><code>await page.waitForFunction(() =>
+  document.querySelector(
+    '[data-testid="status"]'
+  )?.getAttribute('data-state')
+    === 'success');
+assert.equal(await page.$eval(status,
+  el => el.textContent),
+  'Добро пожаловать, QA!');</code></pre><p class="small" style="margin-top:18px">Наши hooks: context и screenshot.</p></div><div><h3>CodeceptJS + Puppeteer</h3><pre><code>I.waitForVisible(status, 5);
+I.waitForText('Добро пожаловать, QA!',
+  5, status);
+I.seeTextEquals(
+  'Добро пожаловать, QA!', status);</code></pre><p class="small" style="margin-top:18px">Helper запускает браузер для теста; plugin сохраняет screenshot при падении.</p></div></div>
+  <p class="note">CodeceptJS добавляет к Puppeteer сценарный API и готовое управление браузером.</p>
+  <footer class="footer"><span>Инструкция: docs/codecept-puppeteer.md · Запуск: npm.cmd run test:codecept:puppeteer</span></footer>
+</section>
+
+<section class="slide" id="slide-12d" data-title="Код рядом: WebdriverIO и CodeceptJS">
+  <p class="eyebrow">Код рядом / WebdriverIO</p><h2>Та же библиотека управления, другой runner и API</h2>
+  <p class="small muted" style="margin-bottom:20px">Фрагменты после заполнения полей. submit и status — селекторы элементов.</p>
+  <div class="columns"><div><h3>WebdriverIO + Mocha</h3><pre><code>await $(submit).click();
+await expect($(status))
+  .toBeDisplayed();
+await expect($(status))
+  .toHaveText('Добро пожаловать, QA!');</code></pre><p class="small" style="margin-top:20px">WDIO runner, Mocha adapter, повторяемые assertions. В исходной конфигурации одна сессия на набор.</p></div><div><h3>CodeceptJS + WebDriver</h3><pre><code>I.click(submit);
+I.waitForVisible(status, 5);
+I.waitForText('Добро пожаловать, QA!',
+  5, status);
+I.seeTextEquals(
+  'Добро пожаловать, QA!', status);</code></pre><p class="small" style="margin-top:20px">CodeceptJS runner и WebDriver helper. <code>restart: true</code> создаёт новую сессию для теста.</p></div></div>
+  <p class="note">Исходный <code>wdio.conf.ts</code> здесь не используется. Selenium Grid может быть удалённым endpoint для helper.</p>
+  <footer class="footer"><span>Инструкция: docs/codecept-webdriver.md · Запуск: npm.cmd run test:codecept:webdriver</span></footer>
+</section>
+
+<section class="slide" id="slide-13" data-title="Selenium в тестовом стеке">
+  <p class="eyebrow">Обзор / Selenium</p><h2>WebDriver и инфраструктура удалённого запуска</h2>
+  <div class="columns"><div><h3>Что предоставляет Selenium</h3><ul><li>Bindings для управления браузерами из разных языков.</li><li>WebDriver для браузерной автоматизации.</li><li>Grid для выполнения на удалённых машинах и разных браузерах.</li></ul></div><div><h3>Что выбирается отдельно</h3><ul><li>Test runner и assertions.</li><li>Организация fixtures и очистки состояния.</li><li>Отчётность и сбор артефактов.</li></ul><p class="note">Selenium и WebdriverIO — разные проекты. WDIO может работать с Selenium Grid через WebDriver.</p></div></div>
+  <footer class="footer"><span class="sources"><a href="https://www.selenium.dev/documentation/overview/" target="_blank" rel="noopener noreferrer">Компоненты Selenium</a><a href="https://webdriver.io/docs/automationProtocols" target="_blank" rel="noopener noreferrer">WDIO и WebDriver</a><span>В демопроекте отдельного набора Selenium нет.</span></span></footer>
+</section>
+
+<section class="slide" id="slide-14" data-title="Модель выполнения: сравнение">
+  <p class="eyebrow">Сравнение / 1</p><h2>Как выполняются команды и возвращаются данные</h2>
+  <table class="compact"><thead><tr><th>Решение</th><th>Модель</th><th>Что важно в тесте</th></tr></thead><tbody><tr><td><strong>WebdriverIO</strong></td><td><code>async/await</code></td><td>Ожидать завершения асинхронных действий и assertions.</td></tr><tr><td><strong>Puppeteer + Mocha</strong></td><td><code>async/await</code></td><td>Mocha управляет тестом; Puppeteer — браузером.</td></tr><tr><td><strong>Playwright Test</strong></td><td><code>async/await</code></td><td>Ресурсы передаются через fixtures.</td></tr><tr><td><strong>TestCafe</strong></td><td><code>async t</code>, цепочки с <code>await</code></td><td>Действия и assertions выполняет TestController.</td></tr><tr><td><strong>Cypress</strong></td><td>Очередь <code>cy.*</code></td><td>Данные доступны в цепочке; команды не обычные Promise.</td></tr><tr><td><strong>CodeceptJS</strong></td><td>Очередь <code>I.*</code></td><td><code>grab*</code> возвращает данные через <code>await</code>; API зависит от helper.</td></tr></tbody></table>
+  <p class="note">«Синхронный вид кода» и «синхронное выполнение» — разные понятия.</p>
+  <footer class="footer"><span>Основано на API инструментов и примерах слайдов 7–12.</span></footer>
+</section>
+
+<section class="slide" id="slide-15" data-title="Ожидания и проверки">
+  <p class="eyebrow">Сравнение / 2</p><h2>Готовность к клику не означает готовность результата</h2>
+  <p class="lead">T03: после клика приложение ещё 1,5 секунды обрабатывает данные.</p>
+  <table class="compact"><thead><tr><th>Решение</th><th>Ожидание результата</th><th>Повтор</th></tr></thead><tbody><tr><td>WebdriverIO</td><td><code>expect(element).toHaveText(...)</code></td><td>Проверка актуального состояния элемента.</td></tr><tr><td>Playwright Test</td><td><code>expect(locator).toHaveText(...)</code></td><td>Проверка актуального состояния элемента.</td></tr><tr><td>Cypress</td><td><code>cy.get(...).should('have.text', ...)</code></td><td>Связанные запросы и assertion.</td></tr><tr><td>TestCafe</td><td><code>t.expect(selector.innerText).eql(...)</code></td><td>Получение значения и assertion.</td></tr><tr><td>Puppeteer + assert</td><td><code>waitForFunction(...)</code> → <code>assert.equal(...)</code></td><td>Условие wait повторяется; assert — один раз.</td></tr></tbody></table>
+  <p class="note">У всех пяти есть автоматические ожидания действий. Условия и правила повторов различаются. Фиксированный <code>sleep</code> не заменяет проверку состояния.</p>
+  <footer class="footer"><span class="sources"><a href="https://playwright.dev/docs/test-assertions" target="_blank" rel="noopener noreferrer">Playwright</a><a href="https://docs.cypress.io/app/core-concepts/retry-ability" target="_blank" rel="noopener noreferrer">Cypress</a><a href="https://testcafe.io/documentation/402827/guides/advanced-guides/built-in-wait-mechanisms" target="_blank" rel="noopener noreferrer">TestCafe</a></span></footer>
+</section>
+
+<section class="slide" id="slide-16" data-title="Поддержка браузеров">
+  <p class="eyebrow">Сравнение / 3</p><h2>Движок WebKit и браузер Safari — не одно и то же</h2>
+  <table class="compact"><thead><tr><th>Решение</th><th>Браузеры / движки</th><th>Уточнение</th></tr></thead><tbody><tr><td><strong>Playwright Test</strong></td><td>Chromium, Firefox, WebKit</td><td>WebKit — специальная сборка; установленный Safari не управляется.</td></tr><tr><td><strong>Puppeteer</strong></td><td>Chrome, Firefox</td><td>Утверждение «только Chrome» устарело.</td></tr><tr><td><strong>Cypress</strong></td><td>Chromium-браузеры, Firefox;<br>WebKit — экспериментально</td><td>WebKit требует отдельной настройки; это не Safari.</td></tr><tr><td><strong>WebdriverIO</strong></td><td>Браузеры с совместимым WebDriver</td><td>Возможности BiDi зависят от браузера и драйвера; Safari — на macOS.</td></tr><tr><td><strong>TestCafe</strong></td><td>В том числе Chromium, Firefox, Safari</td><td>Native Automation и proxy-режим имеют разные ограничения.</td></tr><tr><td><strong>CodeceptJS</strong></td><td>Зависят от helper</td><td>Playwright helper наследует его браузерные возможности.</td></tr></tbody></table>
+  <footer class="footer"><span class="sources"><a href="https://playwright.dev/docs/browsers" target="_blank" rel="noopener noreferrer">Playwright</a><a href="https://pptr.dev/" target="_blank" rel="noopener noreferrer">Puppeteer</a><a href="https://docs.cypress.io/app/references/launching-browsers" target="_blank" rel="noopener noreferrer">Cypress</a><a href="https://testcafe.io/documentation/404237/guides/intermediate-guides/native-automation-mode" target="_blank" rel="noopener noreferrer">TestCafe</a><a href="https://webdriver.io/docs/automationProtocols" target="_blank" rel="noopener noreferrer">WDIO</a></span></footer>
+</section>
+
+<section class="slide" id="slide-17" data-title="Подготовка тестов и изоляция">
+  <p class="eyebrow">Сравнение / 4 · Конфигурации проекта</p><h2>Где создаётся начальное состояние теста</h2>
+  <table><thead><tr><th>Решение</th><th>Перед тестом в этом проекте</th></tr></thead><tbody><tr><td><strong>WebdriverIO</strong></td><td><code>browser.url('/')</code>; тесты используют одну сессию.</td></tr><tr><td><strong>Cypress</strong></td><td><code>testIsolation: true</code> очищает DOM, cookies и storage; затем <code>cy.visit()</code>.</td></tr><tr><td><strong>Playwright Test</strong></td><td>Fixture <code>page</code> создаёт страницу в новом изолированном context.</td></tr><tr><td><strong>Puppeteer + Mocha</strong></td><td>Наш <code>beforeEach</code> создаёт context; <code>afterEach</code> его закрывает.</td></tr><tr><td><strong>TestCafe</strong></td><td>Runner открывает <code>fixture.page</code>; hook задаёт размер окна.</td></tr></tbody></table>
+  <p class="note">Это текущая настройка, не предел возможностей. Например, WDIO v10 имеет экспериментальные <code>userContexts</code> с требованиями к BiDi.</p>
+  <footer class="footer"><span class="sources"><a href="https://playwright.dev/docs/browser-contexts" target="_blank" rel="noopener noreferrer">Contexts</a><a href="https://docs.cypress.io/app/core-concepts/test-isolation" target="_blank" rel="noopener noreferrer">Cypress isolation</a><a href="https://webdriver.io/docs/parallel-tests" target="_blank" rel="noopener noreferrer">WDIO userContexts</a><span>tests/ и конфигурации проекта</span></span></footer>
+</section>
+
+<section class="slide" id="slide-18" data-title="Диагностика падения">
+  <p class="eyebrow">Сравнение / 5</p><h2>Какие данные останутся после ошибки</h2>
+  <table class="compact"><thead><tr><th>Решение</th><th>В демопроекте</th><th>Дополнительные возможности</th></tr></thead><tbody><tr><td>WebdriverIO</td><td>Ошибка, screenshot через hook</td><td>Reporters, отдельный Trace Mode.</td></tr><tr><td>Cypress</td><td>Ошибка, screenshot;<br>Command Log в Open Mode</td><td>Интерактивная отладка шагов.</td></tr><tr><td>Playwright Test</td><td>HTML-отчёт, screenshot, trace</td><td>Trace: действия, DOM-снимки, сеть и console.</td></tr><tr><td>Puppeteer + Mocha</td><td>Ошибка, screenshot через наш hook</td><td>Chrome performance tracing — другой формат и назначение.</td></tr><tr><td>TestCafe</td><td>Ошибка, screenshot через настройку</td><td><code>t.debug()</code>, screenshots, video.</td></tr><tr><td>CodeceptJS</td><td>Шаги и screenshot</td><td>В Playwright-наборе включён trace.</td></tr></tbody></table>
+  <p class="note">Screenshot фиксирует один момент. Trace помогает восстановить ход теста и состояние страницы на шагах.</p>
+  <footer class="footer"><span class="sources"><a href="https://playwright.dev/docs/trace-viewer" target="_blank" rel="noopener noreferrer">Trace Viewer</a><a href="https://webdriver.io/docs/devtools/wdio/trace-mode" target="_blank" rel="noopener noreferrer">WDIO Trace Mode</a><a href="https://pptr.dev/api/puppeteer.tracing" target="_blank" rel="noopener noreferrer">Puppeteer tracing</a><a href="https://testcafe.io/documentation/402840/guides/intermediate-guides/screenshots-and-videos" target="_blank" rel="noopener noreferrer">TestCafe</a><a href="https://codecept.io/playwright" target="_blank" rel="noopener noreferrer">CodeceptJS trace</a></span></footer>
+</section>
+
+<section class="slide" id="slide-19" data-title="API и состояние: за пределами демо">
+  <p class="eyebrow">Возможности по документации</p><h2>Для API и авторизации есть дополнительные механизмы</h2>
+  <table class="compact"><thead><tr><th>Решение</th><th>Подмена сетевого ответа</th><th>Повторное использование авторизации</th></tr></thead><tbody><tr><td>WebdriverIO</td><td><code>browser.mock()</code>; требуется BiDi</td><td>Работа с cookies/storage; организация кодом проекта.</td></tr><tr><td>Cypress</td><td><code>cy.intercept()</code></td><td><code>cy.session()</code></td></tr><tr><td>Playwright Test</td><td><code>page.route()</code>, <code>context.route()</code></td><td><code>storageState</code></td></tr><tr><td>Puppeteer</td><td>Request interception</td><td>Сохранение и восстановление данных кодом проекта.</td></tr><tr><td>TestCafe</td><td><code>RequestMock</code> через <code>requestHooks</code></td><td><code>Role</code>: cookies, localStorage, sessionStorage.</td></tr></tbody></table>
+  <p class="note">Эти возможности не проверяются T01–T03: форма не отправляет запрос авторизации и не сохраняет сессию.</p>
+  <footer class="footer"><span class="sources"><a href="https://webdriver.io/docs/mocksandspies/" target="_blank" rel="noopener noreferrer">WDIO</a><a href="https://docs.cypress.io/api/commands/intercept" target="_blank" rel="noopener noreferrer">Cypress intercept</a><a href="https://docs.cypress.io/api/commands/session" target="_blank" rel="noopener noreferrer">session</a><a href="https://playwright.dev/docs/network" target="_blank" rel="noopener noreferrer">Playwright network</a><a href="https://playwright.dev/docs/auth" target="_blank" rel="noopener noreferrer">auth</a><a href="https://pptr.dev/guides/network-interception" target="_blank" rel="noopener noreferrer">Puppeteer</a><a href="https://testcafe.io/documentation/402842/guides/intermediate-guides/intercept-http-requests" target="_blank" rel="noopener noreferrer">TestCafe mocks</a><a href="https://testcafe.io/documentation/402845/guides/intermediate-guides/authentication" target="_blank" rel="noopener noreferrer">Roles</a></span></footer>
+</section>
+
+<section class="slide" id="slide-20" data-title="Как делать обоснованный выбор">
+  <p class="eyebrow">Критерии выбора</p><h2>Требование проекта важнее общего рейтинга</h2>
+  <div class="columns"><div><h3>Сначала определить</h3><ol class="steps"><li>Нужные браузеры, ОС и устройства.</li><li>Нужен ли Grid или Appium.</li><li>Какие моки и данные требуются тестам.</li><li>Какие артефакты нужны после падения.</li><li>Какая инфраструктура уже есть у команды.</li></ol></div><div><h3>Затем сравнивать</h3><p>Время и объём настройки, понятность сценария, диагностику конкретной ошибки.</p><hr class="rule"><p>Для сравнения скорости нужны одинаковые сценарии, браузер, машина, workers и сбор артефактов, а также несколько запусков.</p><p class="note">Наши три сценария не устанавливают лидерство по скорости или общей надёжности.</p></div></div>
+  <footer class="footer"><span>«Сложная документация», «слабое сообщество», «быстрее всех» без критериев не используются как факты.</span></footer>
+</section>
+
+<section class="slide" id="slide-21" data-title="Почему в курсе Playwright Test">
+  <p class="eyebrow">Вывод</p><h2>Playwright Test удобен как единый учебный стек</h2>
+  <table class="compact"><thead><tr><th>По сравнению с</th><th>Конкретное удобство Playwright Test</th></tr></thead><tbody><tr><td><strong>Puppeteer + Mocha</strong></td><td>Готовые fixtures, повторяемые UI-assertions и артефакты уменьшают объём собственных hooks.</td></tr><tr><td><strong>WebdriverIO</strong></td><td>Context на тест, HTML-отчёт и trace настраиваются в одном пакете. WDIO полезен для модульного стека, Grid и Appium.</td></tr><tr><td><strong>Cypress</strong></td><td>Данные и сторонние async-функции сочетаются через обычный <code>await</code>. У Cypress удобны Command Log и цепочки команд.</td></tr><tr><td><strong>TestCafe</strong></td><td>Тестовый trace объединяет шаги, DOM и сеть после завершения запуска. TestCafe уже имеет runner, ожидания и async/await.</td></tr><tr><td><strong>CodeceptJS + PW</strong></td><td>Прямой Playwright API и fixtures без дополнительного слоя <code>I.*</code>. CodeceptJS полезен своим сценарным API и helpers.</td></tr></tbody></table>
+  <p class="note"><strong>Выбор для курса:</strong> меньше отдельных концепций настройки и удобный разбор ошибок. Все восемь наборов решают задачи текущей формы.</p>
+  <footer class="footer"><span class="sources"><a href="https://playwright.dev/docs/intro" target="_blank" rel="noopener noreferrer">Состав Playwright Test</a><span>Вывод относится к учебному проекту и требованиям выше.</span></span></footer>
+</section>
+
+<section class="slide" id="slide-22" data-title="Запуск демопроекта">
+  <p class="eyebrow">Практика / Запуск</p><h2>Два терминала: приложение и тесты</h2>
+  <p class="small muted" style="margin-bottom:20px">Windows / PowerShell · Node.js 24.x от 24.22.1 · Установленный Chrome · Команды из корня проекта</p>
+  <div class="columns"><div><h3>1. Установить и запустить</h3><pre><code>npm.cmd ci
+npx.cmd cypress install
+npx.cmd cypress verify
+npx.cmd playwright install chromium
+npm.cmd start</code></pre><p class="small" style="margin-top:18px">Оставьте терминал открытым.<br>Страница: <a href="http://127.0.0.1:4173/" target="_blank" rel="noopener noreferrer">http://127.0.0.1:4173</a></p></div><div><h3>2. Запустить нужное решение</h3><pre><code>npm.cmd run test:wdio
+npm.cmd run test:cypress
+npm.cmd run test:playwright
+npm.cmd run test:puppeteer
+npm.cmd run test:testcafe
+npm.cmd run test:codecept</code></pre><p class="small" style="margin-top:18px">Все 24 теста последовательно: <code>npm.cmd test</code><br>Проверка типов: <code>npm.cmd run typecheck</code></p></div></div>
+  <p class="note">Первичная установка требует интернета. Puppeteer и TestCafe используют установленный Chrome.</p>
+  <footer class="footer"><span>Полная инструкция: docs/setup.md · Зафиксированные версии: package-lock.json</span></footer>
+</section>
+
+<section class="slide" id="slide-23" data-title="Пошаговые инструкции для QA">
+  <p class="eyebrow">Практика / Файлы проекта</p><h2>Восемь решений — отдельные инструкции</h2>
+  <div class="columns"><div><p><strong>WebdriverIO + Mocha</strong><span class="path">docs/webdriverio.md</span></p><p><strong>Cypress</strong><span class="path">docs/cypress.md</span></p><p><strong>Playwright Test</strong><span class="path">docs/playwright.md</span></p><p><strong>Puppeteer + Mocha</strong><span class="path">docs/puppeteer.md</span></p></div><div><p><strong>TestCafe</strong><span class="path">docs/testcafe.md</span></p><p><strong>CodeceptJS + Playwright</strong><span class="path">docs/codecept-playwright.md</span></p><p><strong>CodeceptJS + Puppeteer</strong><span class="path">docs/codecept-puppeteer.md</span></p><p><strong>CodeceptJS + WebDriver</strong><span class="path">docs/codecept-webdriver.md</span></p></div></div>
+  <p class="note">В каждом руководстве: установка → конфигурация → тест → запуск → разбор ошибки. Единое сравнение: <code>docs/comparison.md</code>.</p>
+  <footer class="footer"><span>Тесты: tests/ · Отчёты и снимки: artifacts/ · Обзор проекта: README.md</span></footer>
+</section>
+
+<section class="slide" id="slide-24" data-title="Источники и границы обзора">
+  <p class="eyebrow">Материалы</p><h2>Официальная документация и воспроизводимый пример</h2>
+  <ul class="wide-source-list"><li><a href="https://webdriver.io/docs/automationProtocols" target="_blank" rel="noopener noreferrer">WebdriverIO: протоколы и конфигурация</a></li><li><a href="https://docs.cypress.io/app/core-concepts/introduction-to-cypress" target="_blank" rel="noopener noreferrer">Cypress: модель команд</a></li><li><a href="https://playwright.dev/docs/intro" target="_blank" rel="noopener noreferrer">Playwright Test: руководство</a></li><li><a href="https://pptr.dev/" target="_blank" rel="noopener noreferrer">Puppeteer: API и браузеры</a></li><li><a href="https://testcafe.io/documentation/402833/guides/basic-guides/test-actions" target="_blank" rel="noopener noreferrer">TestCafe: действия и ожидания</a></li><li><a href="https://codecept.io/playwright" target="_blank" rel="noopener noreferrer">CodeceptJS: Playwright helper</a></li><li><a href="https://www.selenium.dev/documentation/overview/" target="_blank" rel="noopener noreferrer">Selenium: устройство экосистемы</a></li><li><a href="https://www.w3.org/TR/webdriver-bidi/" target="_blank" rel="noopener noreferrer">W3C: WebDriver BiDi</a></li></ul>
+  <hr class="rule"><p class="small"><strong>Версии демо:</strong> WebdriverIO 10.2.0 · Cypress 16.5.1 · Playwright Test 1.65.2<br>Puppeteer 26.1.0 · TestCafe 3.7.9 · Mocha 12.0.3 · CodeceptJS 4.2.10</p>
+  <p class="small muted">Структура адаптирована из PDF «4.1 Обзор инструментов для тестирования UI». Устаревшие утверждения уточнены; неподтверждённые оценки скорости и качества документации исключены. Возможности по документации отделены от реализованных тестов.</p>
+  <footer class="footer"><span>Проверка источников: 10.12.2026 · HTML работает автономно; интернет нужен для внешних ссылок.</span></footer>
+</section>
+
+</main>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<nav class="toolbar" aria-label="Управление презентацией">
+  <button id="previous" type="button" aria-label="Предыдущий слайд">←</button>
+  <label for="slide-picker" class="visually-hidden">Выбрать слайд</label><select id="slide-picker"></select>
+  <button id="next" type="button" aria-label="Следующий слайд">→</button>
+  <output id="status" aria-live="polite"></output>
+  <button id="overview" type="button" aria-pressed="false">Все слайды</button>
+  <button id="fullscreen" type="button">Полный экран</button>
+  <button id="print" type="button">Печать</button>
+</nav>
+<!-- INLINE_NAVIGATION -->
+</body>
+</html>
+
+

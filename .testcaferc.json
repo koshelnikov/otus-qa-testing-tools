@@ -1,0 +1,21 @@
+{
+  "src": ["tests/testcafe/**/*.spec.ts"],
+  "browsers": ["chrome:headless"],
+  "hostname": "127.0.0.1",
+  "concurrency": 1,
+  "selectorTimeout": 5000,
+  "assertionTimeout": 5000,
+  "testExecutionTimeout": 15000,
+  "quarantineMode": false,
+  "reporter": "spec",
+  "screenshots": {
+    "path": "artifacts/testcafe/screenshots",
+    "takeOnFails": true,
+    "fullPage": true
+  },
+  "compilerOptions": {
+    "typescript": {
+      "configPath": "tests/testcafe/tsconfig.runtime.json"
+    }
+  }
+}

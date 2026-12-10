@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UI Testing Lab — Вход</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="UI Testing Lab — главная"><span class="brand-icon" aria-hidden="true">✓</span> UI Testing Lab</a>
+      <span class="badge"><span aria-hidden="true">●</span> Учебный стенд</span>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">ОДНА СТРАНИЦА · ПЯТЬ ИНСТРУМЕНТОВ</p>
+        <h1 id="page-title">Проверяем<br />одинаковый сценарий.</h1>
+        <p class="lead">Вход, ошибка и ожидание результата.<br />WebdriverIO, Cypress, Playwright Test,<br />Puppeteer и TestCafe.</p>
+        <aside class="credentials" aria-labelledby="credentials-title">
+          <h2 id="credentials-title">Данные для входа</h2>
+          <dl>
+            <div><dt>Email</dt><dd><code>qa@example.test</code></dd></div>
+            <div><dt>Пароль</dt><dd><code>Demo123!</code></dd></div>
+          </dl>
+          <p>Любой другой пароль покажет ошибку.</p>
+        </aside>
+        <div class="scenario-list" aria-label="Сценарии">
+          <span><b>01</b> Успешный вход</span>
+          <span><b>02</b> Неверный пароль</span>
+          <span><b>03</b> Вход с задержкой</span>
+        </div>
+      </section>
+      <section class="card" aria-labelledby="form-title">
+        <div class="card-heading"><span class="step">ДЕМО / 01</span><span class="status-dot" aria-hidden="true"></span></div>
+        <h2 id="form-title">Вход в аккаунт</h2>
+        <p class="card-description">Введите учебные данные для проверки.</p>
+        <form id="login-form">
+          <label for="email">Email</label>
+          <input id="email" data-testid="email" name="email" type="email" autocomplete="username" placeholder="qa@example.test" required />
+          <label for="password">Пароль</label>
+          <input id="password" data-testid="password" name="password" type="password" autocomplete="current-password" placeholder="Введите пароль" required />
+          <div class="delay-control">
+            <label for="delay">Задержка ответа</label>
+            <select id="delay" data-testid="delay" name="delay" aria-describedby="delay-hint">
+              <option value="0">Без задержки</option>
+              <option value="1500">1,5 секунды</option>
+              <option value="3000">3 секунды</option>
+            </select>
+            <p id="delay-hint">Во время ожидания кнопка недоступна.</p>
+          </div>
+          <button data-testid="submit" type="submit">Войти</button>
+          <p id="status" data-testid="status" role="status" aria-live="polite" hidden></p>
+          <p id="error" data-testid="error" role="alert" hidden></p>
+        </form>
+        <p class="local-note">Локальная имитация входа. Данные не отправляются.</p>
+      </section>
+    </main>
+    <footer><span>QA · Обзор инструментов UI-тестирования</span><span>TypeScript</span></footer>
+  </body>
+</html>

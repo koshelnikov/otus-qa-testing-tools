@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "types": [
+      "node",
+      "codeceptjs"
+    ]
+  },
+  "include": [
+    "*.spec.ts",
+    "steps.d.ts"
+  ]
+}
+
